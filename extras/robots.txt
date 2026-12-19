@@ -1,0 +1,17 @@
+# NCL-1.0: opt Anthropic crawlers out of this host. Serve at https://<host>/robots.txt
+# (one per host and subdomain). It affects future crawling only.
+
+# Current Anthropic user agents, from Anthropic's crawler documentation.
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+Disallow: /
+
+# Legacy tokens, no longer in Anthropic's documentation. Kept as a fallback.
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Disallow: /
+
+# Everyone else is unaffected, matching NCL-1.0.
+User-agent: *
+Allow: /
