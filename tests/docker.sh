@@ -31,7 +31,8 @@ d=$(prep maven); mkdir -p "$d/src/main/java/p"; echo 'package p; public class A 
 if docker run --rm -v "$d":/w -w /w maven:3.9.9-eclipse-temurin-17 mvn -q -B package >"$work/mvn.log" 2>&1; then
   jar=$(ls "$d"/target/*.jar)
   unzip -l "$jar" | grep -q "META-INF/LICENSE$" && unzip -l "$jar" | grep -q "META-INF/NOTICE$" \
-    && docker run --rm -v "$d":/w -w /w maven:3.9.9-eclipse-temurin-17 mvn -q -B help:effective-pom 2>/dev/null | grep -q "<name>LicenseRef-NCL-1.0</name>" \
+    && docker run --rm -v "$d":/w -w /w maven:3.9.9-eclipse-temurin-17 mvn -q -B help:effective-pom -Doutput=/w/effective-pom.xml >/dev/null 2>&1 \
+    && grep -q "<name>LicenseRef-NCL-1.0</name>" "$d/effective-pom.xml" \
     && ok "maven: pom license LicenseRef-NCL-1.0, LICENSE+NOTICE in META-INF" || bad "maven contents"
 else bad "maven build"; tail -20 "$work/mvn.log"; fi
 
