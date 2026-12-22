@@ -97,7 +97,7 @@ publishing {
 Groovy DSL uses the same block with `name = 'LicenseRef-NCL-1.0'`. Ship `LICENSE` and `NOTICE` in the jar's `META-INF/`:
 
 ```kotlin
-tasks.jar { from("LICENSE", "NOTICE") { into("META-INF") } }
+tasks.jar { from(files("LICENSE", "NOTICE")) { into("META-INF") } }
 ```
 
 Check the result with `./gradlew generatePomFileForMavenPublication` and `jar tf build/libs/*.jar`.
